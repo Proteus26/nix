@@ -15,17 +15,10 @@ in
   # gsettings schemas come from the services/programs that enable them.
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
-      # Compilers and languages (build tools stay system-wide)
-      gcc
-      python3
-      nodejs
-      gnumake
-
       # System docs / tooling
       man
       man-pages
       man-pages-posix
-      openssl
     ];
   };
 }

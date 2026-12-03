@@ -9,4 +9,7 @@
   # pcie_aspm=off disables PCIe link power saving (costs battery); keep only if
   # it works around a real hardware issue on this machine.
   boot.kernelParams = [ "pcie_aspm=off" ];
+
+  # Compressed RAM swap, used before the disk swap partition.
+  zramSwap.enable = true;
 }

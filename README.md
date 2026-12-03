@@ -15,14 +15,15 @@ Old generations are cleaned weekly by `nh clean` (keeps 5 and anything newer tha
 - `hosts/nix/` — host entry point: hardware config and the `features.*` toggles
 - `modules/nixos/` — system modules, each gated by `features.<group>.<name>.enable`
 - `modules/home/` — home-manager modules, gated by `features.home.*`
-- `devshells/` — per-language dev environments
+- `devshells/` — optional per-project dev environments
 
 Mango's own config lives in `~/.config/mango` and is deliberately not managed here.
 
 ## Devshells
 
-`devshell <name>` (zsh function) enters one in zsh: `cpp`, `go`, `java`, `lean`, `python`, `rust`, `web`.
-For a project, put `use flake ~/nix#<name>` in its `.envrc` and run `direnv allow`.
+`devshells/default.nix` is empty by default; everyday tools live in `modules/home/packages.nix`.
+Add a shell there, then enter it with `devshell <name>` (several names merge: `devshell a b`).
+For a project, put `use devshell <name>...` in its `.envrc` and run `direnv allow`.
 
 ## Formatting
 

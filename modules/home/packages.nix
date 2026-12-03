@@ -7,6 +7,17 @@
 
 let
   cfg = config.features.home.packages;
+
+  # NVIDIA's explicit sync makes Mango drop OBS's projector (Wayland protocol error).
+  obs-nosync = pkgs.symlinkJoin {
+    name = "obs-studio-nosync";
+    paths = [ pkgs.obs-studio ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      rm $out/bin/obs
+      makeWrapper ${pkgs.obs-studio}/bin/obs $out/bin/obs --set __NV_DISABLE_EXPLICIT_SYNC 1
+    '';
+  };
 in
 {
   options.features.home.packages.enable = lib.mkEnableOption "user packages";
@@ -51,6 +62,7 @@ in
       kotlin-language-server
       ktlint
       elan
+      dafny
       python3
       pyright
       ruff
@@ -96,7 +108,7 @@ in
       claude-code
       antigravity-acp
       qimgv
-      obs-studio
+      obs-nosync
     ];
   };
 }

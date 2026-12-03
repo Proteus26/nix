@@ -36,6 +36,8 @@ in
       powerManagement.finegrained = true;
 
       open = true;
+      # Shifts power between CPU and GPU under load (RTX 40 laptops).
+      dynamicBoost.enable = true;
 
       nvidiaSettings = true;
       package = config.boot.kernelPackages.nvidiaPackages.stable;

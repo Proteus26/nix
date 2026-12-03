@@ -1,10 +1,14 @@
 { hostspec, ... }:
 
 {
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    # Lets devshells/flakes use their own binary caches without sudo.
+    trusted-users = [ "@wheel" ];
+  };
 
   nix.optimise = {
     automatic = true;

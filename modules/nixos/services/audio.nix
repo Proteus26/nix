@@ -12,7 +12,6 @@ in
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
 
       extraConfig.pipewire."99-audio-prod"."context.properties" = {
         "default.clock.rate" = 48000;

@@ -4,7 +4,9 @@
   imports = [
     ./guitar-fx.nix
     ./btop.nix
+    ./easyeffects.nix
     ./figma-linux-next.nix
+    ./fuzzel.nix
     ./firefox.nix
     ./gh.nix
     ./git.nix
