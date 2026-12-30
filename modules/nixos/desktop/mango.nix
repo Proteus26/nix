@@ -7,6 +7,12 @@
 
 let
   cfg = config.features.desktop.mango;
+  withDrm = import ../hardware/with-drm-devices.nix { inherit pkgs; };
+  mango = lib.hiPrio (
+    pkgs.writeShellScriptBin "mango" ''
+      exec ${lib.getExe withDrm} ${lib.getExe' config.programs.mango.package "mango"} "$@"
+    ''
+  );
 in
 {
   options.features.desktop.mango.enable = lib.mkEnableOption "Mango compositor";
@@ -20,7 +26,7 @@ in
       waylandCompositors.mango = {
         prettyName = "Mango";
         comment = "Mango compositor managed by UWSM";
-        binPath = "/run/current-system/sw/bin/mango";
+        binPath = "${mango}/bin/mango";
       };
     };
 
@@ -31,6 +37,8 @@ in
       chooser_cmd = "${lib.getExe pkgs.fuzzel} -d -p 'Share  '";
       max_fps = 60;
     };
+
+    environment.systemPackages = [ mango ];
 
     features.desktop.portal.enable = true;
   };

@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "dusk": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798644563,
+        "narHash": "sha256-jVKcaueiR+seBF9qSx+SGUdocyl71DbQi2F/MG4JJOY=",
+        "ref": "refs/heads/main",
+        "rev": "20302e52698540b51232de4af37faab7f874b4fa",
+        "revCount": 20,
+        "type": "git",
+        "url": "file:///home/proteus/projects/shell"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/proteus/projects/shell"
+      }
+    },
     "figma-linux-next": {
       "inputs": {
         "nixpkgs": [
@@ -91,6 +111,7 @@
     },
     "root": {
       "inputs": {
+        "dusk": "dusk",
         "figma-linux-next": "figma-linux-next",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",

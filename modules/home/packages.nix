@@ -62,7 +62,6 @@ in
       kotlin-language-server
       ktlint
       elan
-      dafny
       python3
       pyright
       ruff

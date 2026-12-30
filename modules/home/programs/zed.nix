@@ -13,6 +13,8 @@ in
   options.features.home.programs.zed.enable = lib.mkEnableOption "Zed editor";
 
   config = lib.mkIf cfg.enable {
+    home.shellAliases.zed = "zeditor";
+
     programs.zed-editor = {
       enable = true;
       extensions = [

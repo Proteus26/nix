@@ -11,6 +11,12 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
+    # Local for now: `nix flake update dusk` picks up new commits.
+    dusk = {
+      url = "git+file:///home/proteus/projects/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     figma-linux-next = {
       url = "github:arximus88/figma-linux-next";
       inputs.nixpkgs.follows = "nixpkgs";

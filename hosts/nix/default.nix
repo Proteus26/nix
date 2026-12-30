@@ -19,7 +19,7 @@
   features = {
     desktop = {
       mango.enable = true;
-      noctalia-greeter.enable = true;
+      dusk-greeter.enable = true;
     };
 
     environment = {

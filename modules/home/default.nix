@@ -38,7 +38,7 @@
     programs.fuzzel.enable = true;
     programs.java.enable = true;
     programs.kanshi.enable = true;
-    programs.noctalia.enable = true;
+    programs.dusk.enable = true;
     programs.polkit.enable = true;
     programs.kdeconnect.enable = true;
     programs.xdg.enable = true;

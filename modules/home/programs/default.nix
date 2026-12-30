@@ -4,6 +4,7 @@
   imports = [
     ./guitar-fx.nix
     ./btop.nix
+    ./dusk.nix
     ./easyeffects.nix
     ./figma-linux-next.nix
     ./fuzzel.nix
@@ -13,7 +14,6 @@
     ./gtk.nix
     ./java.nix
     ./kanshi.nix
-    ./noctalia.nix
     ./polkit.nix
     ./kdeconnect.nix
     ./kitty.nix

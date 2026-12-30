@@ -17,7 +17,13 @@ Old generations are cleaned weekly by `nh clean` (keeps 5 and anything newer tha
 - `modules/home/` — home-manager modules, gated by `features.home.*`
 - `devshells/` — optional per-project dev environments
 
-Mango's own config lives in `~/.config/mango` and is deliberately not managed here.
+Mango's own config lives in `~/.config/mango` and is deliberately not managed here, except for `dusk.conf`,
+which tells its keybinds where dusk is.
+
+## Desktop shell
+
+The bar, launcher, notifications, lock screen and login screen are dusk, built from
+the last commit in `~/projects/shell`. To pick up new commits: `nix flake update dusk`, then `nh os switch`.
 
 ## Devshells
 

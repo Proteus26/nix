@@ -14,8 +14,17 @@ in
       enable = true;
       scripts = with pkgs.mpvScripts; [
         mpris
-        thumbnail
+        uosc
+        thumbfast
       ];
+      scriptOpts = {
+        uosc = {
+          font_scale = 1.0;
+          timeline_style = "line";
+          top_bar = "no-border";
+        };
+        thumbfast.network = "yes";
+      };
       config = {
         # Output
         vo = "gpu-next";
@@ -58,6 +67,7 @@ in
         sub-italic = false;
         osd-on-seek = "msg";
         osd-bar = false;
+        # uosc replaces the built-in controls.
         osc = false;
         # Screenshots
         screenshot-format = "png";

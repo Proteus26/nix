@@ -2,8 +2,8 @@
 
 {
   imports = [
+    ./dusk-greeter.nix
     ./mango.nix
-    ./noctalia-greeter.nix
     ./portal.nix
   ];
 }
